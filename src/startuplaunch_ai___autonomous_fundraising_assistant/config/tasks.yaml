@@ -1,0 +1,179 @@
+---
+analyze_startup_details:
+  description: |-
+    Analyze the startup information provided by the user: {startup_details}. Extract and structure all key components including:
+    - Company name and domain/industry
+    - Problem statement and solution approach
+    - Target market and customer segments
+    - Current funding stage (idea, MVP, early revenue, growth)
+    - Unique value proposition and competitive advantages
+    - Business model and revenue streams
+    - Team composition and key personnel
+    - Current traction, metrics, and milestones
+    - Funding requirements and use of funds
+    - Company location and geographic focus
+
+    Create a comprehensive startup profile that will serve as the foundation for investor matching and funding strategies.
+  expected_output: A detailed startup analysis report in markdown format containing
+    structured information about the company's domain, problem-solution fit, target
+    market, funding stage, value proposition, business model, team, traction metrics,
+    funding needs, and location. This should serve as a comprehensive reference document
+    for all subsequent funding activities.
+  agent: startup_understanding_agent
+research_and_match_relevant_investors:
+  description: |-
+    Using the structured startup profile, research and identify 15-20 highly relevant investors including VCs, angel investors, and institutional funds. Focus on:
+    - Investors with portfolio companies in similar domains
+    - Funds that invest in the startup's current funding stage
+    - Geographic preferences and investment criteria alignment
+    - Recent investment activity and funding patterns
+    - Investment thesis and sector focus areas
+
+    For each identified investor, gather:
+    - Firm/individual name and contact information
+    - Portfolio companies and investment focus
+    - Typical check sizes and funding stages
+    - Recent investments and news
+    - Key decision makers and partners
+    - Investment criteria and preferences
+
+    Rank all investors based on alignment score, accessibility, and probability of interest.
+  expected_output: A comprehensive investor database in markdown format with 15-20
+    ranked investor profiles, including firm details, investment focus, portfolio
+    alignment, contact information, and relevance scores. Each profile should include
+    specific reasons why they would be interested in this startup and recent investment
+    patterns.
+  agent: investor_matching_agent
+  context:
+  - analyze_startup_details
+discover_funding_opportunities_and_grants:
+  description: |-
+    Research and identify relevant non-dilutive funding opportunities including government grants, accelerator programs, industry-specific funding, and research grants based on the startup profile. Focus on:
+    - Government grants matching the startup's industry and stage
+    - Accelerator and incubator programs with relevant focus areas
+    - Industry-specific funding programs and competitions
+    - Research and development grants for innovative technologies
+    - Regional and location-based funding opportunities
+
+    For each opportunity, gather:
+    - Program name and funding organization
+    - Eligibility criteria and requirements
+    - Application deadlines and timelines
+    - Funding amounts and terms
+    - Application process and required materials
+    - Success rates and past winners
+    - Strategic benefits beyond funding
+
+    Prioritize opportunities based on alignment, funding amount, and probability of success.
+  expected_output: A comprehensive funding opportunities report in markdown format
+    listing 10-15 relevant grants, programs, and competitions with detailed eligibility
+    criteria, funding amounts, deadlines, and application requirements. Include prioritization
+    based on alignment and feasibility for the specific startup.
+  agent: grant_discovery_agent
+  async_execution: true
+  context:
+  - analyze_startup_details
+generate_personalized_investor_outreach:
+  description: |-
+    Create highly personalized and compelling outreach messages for the top 10 investors from the investor database. For each investor, generate:
+    - Personalized cold email template with compelling subject lines
+    - LinkedIn connection request and follow-up message
+    - Brief elevator pitch tailored to their investment focus
+    - Key talking points highlighting portfolio alignment
+    - Follow-up sequence for continued engagement
+
+    Each message should:
+    - Reference specific portfolio companies or recent investments
+    - Highlight unique aspects of the startup that align with their thesis
+    - Include relevant traction metrics and achievements
+    - Provide clear next steps and call-to-action
+    - Maintain professional yet engaging tone
+    - Be concise but comprehensive enough to generate interest
+
+    Ensure each outreach is unique and demonstrates genuine research into the investor's background and interests.
+  expected_output: A personalized outreach package in markdown format for each of
+    the top 10 investors, including custom email templates, LinkedIn messages, elevator
+    pitches, and follow-up sequences. Each package should be immediately actionable
+    with specific subject lines, personalization elements, and clear calls-to-action.
+  agent: outreach_generation_agent
+  context:
+  - research_and_match_relevant_investors
+prepare_grant_and_funding_applications:
+  description: |-
+    Generate comprehensive application materials for the top 5 identified funding opportunities and grants. For each opportunity, create:
+    - Completed application forms with structured answers
+    - Executive summary tailored to evaluation criteria
+    - Project description and technical approach
+    - Business case and market opportunity analysis
+    - Budget breakdown and financial projections
+    - Team qualifications and capability statements
+    - Timeline and milestone planning
+    - Risk assessment and mitigation strategies
+    - Supporting documentation requirements checklist
+
+    Ensure all applications:
+    - Address specific evaluation criteria and scoring rubrics
+    - Use appropriate language and terminology for each funding body
+    - Highlight alignment with program objectives and priorities
+    - Include compelling narrative and quantifiable impact metrics
+    - Meet all format and submission requirements
+    - Provide clear implementation plans and deliverables
+
+    Focus on creating application-ready materials that significantly increase approval probability.
+  expected_output: Complete application packages in markdown format for the top 5
+    funding opportunities, including filled application forms, executive summaries,
+    technical descriptions, financial projections, and all required supporting materials.
+    Each package should be submission-ready with clear instructions and checklists.
+  agent: application_preparation_agent
+  context:
+  - discover_funding_opportunities_and_grants
+send_automated_investor_outreach_emails:
+  description: "Automatically send personalized outreach emails to the prioritized
+    investors using the generated email templates and investor information. For each
+    investor email:\n\n- Extract the personalized email content, subject line, and
+    recipient information\n- Send professional outreach emails using Gmail integration\n-
+    Include proper email formatting with founder's signature\n- Ensure each email
+    is sent individually (no bulk/CC emails)\n- Track successful delivery confirmations\n-
+    Handle any email delivery issues or bounces gracefully\n- Maintain professional
+    email etiquette and anti-spam compliance\n- Log email send status for follow-up
+    tracking\n\nEmail Sending Strategy:\n- Send to top 5 priority investors first\n-
+    Space out emails by 10-15 minutes to avoid spam triggers  \n- Use clean, professional
+    subject lines\n- Include clear call-to-action for next steps\n- Provide unsubscribe
+    options if required\n- Monitor for any delivery failures and report issues\n\nSafety
+    Measures:\n- Verify recipient email addresses are valid\n- Ensure all emails are
+    personalized (no generic templates)\n- Maintain sender reputation with proper
+    authentication\n- Follow email best practices for investor outreach"
+  expected_output: "A detailed email campaign report in markdown format showing:\n-
+    List of all emails sent with timestamps\n- Recipient details and email status
+    (sent/failed)  \n- Email delivery confirmations and any error messages\n- Summary
+    of successful sends vs failures\n- Recommendations for follow-up actions\n- Next
+    steps for continued outreach campaigns\n- Technical details about email performance
+    and deliverability"
+  agent: automated_email_sender_agent
+  context:
+  - generate_personalized_investor_outreach
+create_prioritized_fundraising_action_plan:
+  description: "Analyze all funding opportunities, investor matches, outreach materials,
+    and application packages to create a comprehensive, prioritized action plan for
+    the founder. The analysis should include:\n\nPrioritization Framework:\n- Alignment
+    score with startup's domain and stage\n- Probability of success based on criteria
+    match\n- Funding amount and strategic value\n- Timeline to decision and funding\n-
+    Effort required vs potential return\n- Geographic and network accessibility\n\nCreate
+    Action Plan Including:\n- Top 5 priority investors with outreach timeline\n- Top
+    3 grant/funding applications to submit immediately  \n- Secondary tier opportunities
+    for follow-up\n- Weekly execution schedule for next 8 weeks\n- Key milestones
+    and success metrics to track\n- Resource requirements and preparation checklist\n-
+    Risk mitigation strategies for each approach\n- Alternative pathways if primary
+    options don't pan out\n\nProvide clear recommendations on where to focus first,
+    what parallel activities can be pursued, and how to optimize time investment for
+    maximum funding success probability."
+  expected_output: A comprehensive fundraising action plan in markdown format with
+    prioritized recommendations, detailed execution timeline, success metrics, and
+    resource requirements. Include specific next steps, deadlines, and a strategic
+    roadmap that optimizes the founder's time and maximizes funding success rate across
+    all identified opportunities.
+  agent: decision_prioritization_agent
+  context:
+  - generate_personalized_investor_outreach
+  - prepare_grant_and_funding_applications
+  - send_automated_investor_outreach_emails
